@@ -97,6 +97,23 @@ configExtension(EmojiExtension, {
 });
 ```
 
+A Slack workspace's custom emoji come from its
+[`emoji.list`](https://docs.slack.dev/reference/methods/emoji.list) method
+(bot scope `emoji:read`). Its token can't go to the browser, so fetch the
+list on your server, and turn its `emoji` map into custom emoji with
+`slackCustomEmoji`, which gives aliases their emoji's image:
+
+```ts
+import {slackCustomEmoji} from '@mochinori/emoji';
+
+configExtension(EmojiExtension, {
+  loadCustomEmoji: async (signal) => {
+    const {emoji} = await (await fetch('/api/slack-emoji', {signal})).json();
+    return slackCustomEmoji(emoji);
+  },
+});
+```
+
 - The node stores only the name, so documents show whatever
   image the app has for that name now. A name the app no longer has shows
   as `:name:` text, the way chat apps show a deleted emoji.
@@ -463,6 +480,13 @@ Inserts an emoji found by a search at the selection.
 emoji, or `null`. `createEmojiMatcher` returns the same kind of function for
 another `parseEmojiReplacementEntry`, and also matches the `:name:` of a map
 of custom emoji (the match then has `custom` set).
+
+### `slackCustomEmoji(emoji)`
+
+Turns the `emoji` map of Slack's `emoji.list` (name to image URL, or
+`alias:<name>`) into custom emoji, sorted by name. An alias gets the image
+of the custom emoji it names; aliases of standard emoji, and names that
+can't be typed between colons, are left out.
 
 ### `twemojiID(emoji)`
 
