@@ -17,8 +17,17 @@ minimumReleaseAgeExclude:
   - 'miniflare'
   - 'workerd'
   - 'wrangler'
-  # Exact versions void 1.6.2 pins; later releases wait the full week
-  - 'hono@4.13.16'
+  # Exact versions void 1.14.0 needs; later releases wait the full week
+  - '@better-auth/core@1.7.30'
+  - '@better-auth/drizzle-adapter@1.7.30'
+  - '@better-auth/kysely-adapter@1.7.30'
+  - '@better-auth/memory-adapter@1.7.30'
+  - '@better-auth/mongo-adapter@1.7.30'
+  - '@better-auth/prisma-adapter@1.7.30'
+  - '@better-auth/telemetry@1.7.30'
+  - '@better-auth/utils@0.5.2'
+  - 'better-auth@1.7.30'
+  - 'minimatch@11.0.11'
 
 # Lexical is a singleton within an app: every workspace package uses the
 # same exact version (devDependencies), and the published libraries declare
