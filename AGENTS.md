@@ -79,9 +79,9 @@ package. So:
 - Inside the workspace every package uses `catalog:` for Lexical, so the
   whole repo is on one version. Bump Lexical by editing the `catalog` in
   `pnpm-workspace.yaml`, and the peer ranges' lower bound with it.
-- Lexical peer ranges are `>=` the catalog version (`>=0.53.0`), so apps
+- Lexical peer ranges are `>=` the catalog version (`>=0.54.0`), so apps
   can use a newer Lexical without waiting for a mochinori release. A caret
-  range on a `0.x` version (`^0.53.0`) would stop at the next minor.
+  range on a `0.x` version (`^0.54.0`) would stop at the next minor.
 
 ## Writing Lexical code
 

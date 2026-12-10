@@ -226,7 +226,25 @@ describe('EmojiMdastExtension', () => {
       editor,
       EmojiMdastExtension,
     ).output.exportFormat.value = 'unicode';
-    expect(exportMarkdown(editor)).toBe('hi 👍🏼 :partyparrot: 🙂**🍎**😼');
+    const unicode = exportMarkdown(editor);
+    // Lexical writes an emoji beside `**` as a character reference, so
+    // every CommonMark reader agrees where the bold starts and ends
+    expect(unicode).toBe('hi 👍🏼 :partyparrot: &#x1F642;**&#x1F34E;**&#x1F63C;');
+    importMarkdown(editor, unicode);
+    expect(
+      describeText(editor).map(node =>
+        typeof node === 'string' || 'custom' in node ? node : node.emoji,
+      ),
+    ).toEqual([
+      'hi ',
+      '👍🏼',
+      ' ',
+      {custom: 'partyparrot', format: 0},
+      ' ',
+      '🙂',
+      '🍎',
+      '😼',
+    ]);
   });
 
   it('leaves Unicode emoji as text without convertUnicodeEmoji', () => {
