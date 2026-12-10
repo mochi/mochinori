@@ -37,6 +37,12 @@ const publicPackages = packages.filter(({pkg}) => !pkg.private);
 
 // Lexical must be a singleton within an app, so a library built on it
 // declares it as a peer, never as a dependency that could install a copy.
+// The Lexical version the workspace develops against, from the catalog in
+// pnpm-workspace.yaml.
+const lexicalCatalogVersion = fs
+  .readFileSync(path.join(ROOT, 'pnpm-workspace.yaml'), 'utf8')
+  .match(/^\s+lexical: '([^']+)'$/m)?.[1];
+
 const isLexical = (name: string) =>
   name === 'lexical' || name.startsWith('@lexical/');
 const SINGLETONS = (name: string) =>
@@ -84,6 +90,11 @@ describe('workspace packages', () => {
         if (isLexical(name)) {
           // The workspace develops and tests against the catalog version
           expect(pkg.devDependencies?.[name], name).toBe('catalog:');
+          // and apps may use that version or any later one: a caret range
+          // on a 0.x version would stop at the next Lexical minor
+          expect(pkg.peerDependencies?.[name], name).toBe(
+            `>=${lexicalCatalogVersion}`,
+          );
         }
       }
     });
