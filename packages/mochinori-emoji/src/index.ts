@@ -58,3 +58,4 @@ export {
   type SearchEmojiOptions,
 } from './searchEmoji.ts';
 export {SKIN_TONES, type SkinTone} from './skinToneNames.ts';
+export {slackCustomEmoji} from './slackCustomEmoji.ts';
