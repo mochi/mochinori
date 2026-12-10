@@ -62,7 +62,7 @@ jobs:
       - if: steps.version.outputs.release
         uses: ./.github/actions/setup-pnpm
         with:
-          node-version: 24.x
+          node-version: 26.x
           registry-url: 'https://registry.npmjs.org'
       - if: steps.version.outputs.release
         run: pnpm run build

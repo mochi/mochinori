@@ -61,3 +61,6 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
   workerd: false
+permissions:
+  void:
+    skills: true

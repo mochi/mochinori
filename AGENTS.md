@@ -11,7 +11,7 @@ notice.
 
 ## Commands
 
-- `pnpm install` - Install dependencies (pnpm 11, Node 24.22+; see `.nvmrc`)
+- `pnpm install` - Install dependencies (pnpm 12, Node 26.12+; see `.nvmrc`)
 - `pnpm run build` - Build the published packages into `dist/`
 - `pnpm run build-website` - Build the Docusaurus site into
   `packages/mochinori-website/build`, then the Worker that serves it
@@ -64,7 +64,7 @@ notice.
   (`rewriteRelativeImportExtensions`), so `dist/` is valid ESM for Node.
 - Use `import type` for type-only imports (`verbatimModuleSyntax`).
 - Write code, including scripts and config, in TypeScript ESM (`.ts`; Node
-  24 runs repo scripts directly with type stripping). `.mjs` is acceptable
+  26 runs repo scripts directly with type stripping). `.mjs` is acceptable
   but `.ts` is preferred. Never add CommonJS (`.cjs`, `require`) unless a
   tool absolutely requires it.
 - Public entry points (`src/index.ts`) use named exports only.
