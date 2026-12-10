@@ -36,7 +36,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
-          node-version: 24.x
+          node-version: 26.x
       # Run the checker from the base revision, so a pull request cannot
       # change the rules it is checked by. A base without the checker (the
       # pull request that adds it) falls back to the head's copy. The

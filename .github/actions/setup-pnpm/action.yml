@@ -3,7 +3,7 @@ description: Installs node and pnpm and the package.json dependencies, depends o
 inputs:
   node-version:
     required: true
-    description: 'Node version, e.g. 24.x'
+    description: 'Node version, e.g. 26.x'
   registry-url:
     required: false
     description: 'actions/setup-node: npm registry to use (set it to publish)'

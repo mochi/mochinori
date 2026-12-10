@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-pnpm
         with:
-          node-version: 24.x
+          node-version: 26.x
       - name: Stamp preview version
         run: pnpm run preview-version --sha="$SHA" --pr="$PR"
         env:
