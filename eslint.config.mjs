@@ -41,6 +41,7 @@ export default [
       '**/*.d.ts',
       '**/node_modules/',
       '**/.docusaurus/',
+      '**/.cloudflare/',
       '**/.void/',
       '**/.wrangler/',
       'coverage/',

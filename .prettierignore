@@ -5,6 +5,7 @@
 **/build/**
 **/node_modules
 **/.docusaurus
+**/.cloudflare
 **/.void
 **/.wrangler
 **/*.md

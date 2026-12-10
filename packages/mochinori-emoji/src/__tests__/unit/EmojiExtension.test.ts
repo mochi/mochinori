@@ -221,6 +221,14 @@ describe('EmojiExtension', () => {
     editor.setRootElement(null);
   });
 
+  // How this DOM serializes the font-family the extension sets: jsdom 31
+  // drops the quotes that browsers and older jsdom keep.
+  const notoFontFamily = () => {
+    const span = document.createElement('span');
+    span.style.fontFamily = '"Noto Color Emoji"';
+    return span.style.fontFamily;
+  };
+
   it('shows Twemoji by default, or the emojiSet', () => {
     const draw = (config: Partial<EmojiExtensionConfig>, text = ':smile:') => {
       using editor = buildEditor(config);
@@ -242,7 +250,7 @@ describe('EmojiExtension', () => {
     });
     expect(draw({emojiSet: 'google'})).toEqual({
       backgroundImage: '',
-      fontFamily: '"Noto Color Emoji"',
+      fontFamily: notoFontFamily(),
     });
     expect(draw({emojiBaseUrl: '/emoji', emojiSet: 'google'})).toEqual({
       backgroundImage: 'url("/emoji/1f604.png")',
@@ -251,7 +259,7 @@ describe('EmojiExtension', () => {
     // Emoji 18 is newer than Twemoji's images, so it is drawn with Noto
     expect(draw({}, ':cracking_face:')).toEqual({
       backgroundImage: '',
-      fontFamily: '"Noto Color Emoji"',
+      fontFamily: notoFontFamily(),
     });
     expect(draw({emojiFontFamily: ''}, ':cracking_face:')).toEqual({
       backgroundImage: '',
@@ -304,7 +312,7 @@ describe('EmojiExtension', () => {
     // The same element, now drawn with the font
     expect(root.querySelector('[data-emoji-shortcode]')).toBe(span);
     expect(span?.style.backgroundImage).toBe('');
-    expect(span?.style.fontFamily).toBe('"Noto Color Emoji"');
+    expect(span?.style.fontFamily).toBe(notoFontFamily());
     expect(span?.classList.contains('loaded')).toBe(false);
     expect(emojiFontFamily).toBe('"Noto Color Emoji"');
     expect(getEmojiSrc({emoji: '😄', name: 'smile'})).toBe('');
