@@ -14,12 +14,12 @@
     "tsc": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261209.1",
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@mochinori/website": "workspace:*",
     "@types/node": "^26.6.11",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1",
-    "void": "1.14.0",
-    "wrangler": "^4.173.1"
+    "vite": "^8.4.6",
+    "void": "1.20.1",
+    "wrangler": "^4.177.0"
   }
 }
